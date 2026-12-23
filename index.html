@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nokosfidzz — Nomor OTP & Script Bot</title>
+<meta name="description" content="Nokosfidzz: beli nomor OTP virtual dan script bot. Bayar QRIS, nomor langsung aktif.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M9 23V9l14 14V9' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#0a0a0a;--mut:#737373;--line:#e5e5e5;--soft:#f5f5f5;--r:16px;--w:1080px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{font:400 16px/1.55 Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.muted{color:#a3a3a3}
+.eyebrow{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(20px,calc((100vw - var(--w))/2));background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.s{border-color:var(--line)}
+.nav nav{display:flex;gap:26px;font-size:14px;color:var(--mut)}
+.nav nav a:hover{color:var(--fg)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}
+.logo-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#000;color:#fff;font-weight:800;font-size:15px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .25s,background .25s,color .25s,border-color .25s;border:1px solid transparent}
+.btn:active{transform:scale(.97)}
+.btn-sm{padding:9px 16px;font-size:13px}
+.btn-dark{background:#000;color:#fff}.btn-dark:hover{background:#262626}
+.btn-line{border-color:var(--fg)}.btn-line:hover{background:#000;color:#fff}
+.btn[disabled]{opacity:.4;pointer-events:none}
+
+main{max-width:var(--w);margin:0 auto;padding:0 20px}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 60px}
+h1{font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin-bottom:26px}
+h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.035em;line-height:1.05;font-weight:800}
+h3{font-size:19px;letter-spacing:-.02em}
+.lead{max-width:520px;color:var(--mut);font-size:clamp(16px,2vw,19px)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 56px}
+.stats{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px}
+.stats li{border-top:1px solid var(--fg);padding-top:14px;display:flex;flex-direction:column;gap:2px}
+.stats b{font-size:18px;letter-spacing:-.02em}.stats span{font-size:13px;color:var(--mut)}
+
+.sec{padding:90px 0}
+.sec-head{margin-bottom:34px}
+.panel{border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,28px);background:#fff}
+.steps{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;background:var(--soft);color:var(--mut);font-size:13px;font-weight:500;transition:.3s}
+.step i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;font-style:normal;font-size:12px;font-weight:700}
+.step.on{background:#000;color:#fff}.step.on i{background:#fff;color:#000}
+.step.ok{color:var(--fg)}
+.search{display:flex;gap:10px;margin-bottom:14px}
+.search input{flex:1;min-width:0;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:var(--soft);outline:0;transition:.25s}
+.search input:focus{border-color:#000;background:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;max-height:520px;overflow-y:auto;overscroll-behavior:contain;padding:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:16px 18px;border:1px solid var(--line);border-radius:14px;transition:.25s;font-weight:500}
+.row:hover{border-color:#000;transform:translateY(-2px)}
+.row small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.row b{font-family:"JetBrains Mono",monospace;font-size:14px;white-space:nowrap}
+.row.off{opacity:.4;pointer-events:none}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+.spin{width:22px;height:22px;border:2px solid var(--line);border-top-color:#000;border-radius:50%;animation:sp .7s linear infinite;margin:40px auto;grid-column:1/-1}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:22px;padding:26px;transition:border-color .3s,transform .3s}
+.card:hover{border-color:#000;transform:translateY(-4px)}
+.card p{color:var(--mut);font-size:14px;flex:1}
+.price{font:500 26px "JetBrains Mono",monospace;letter-spacing:-.03em;margin-top:8px}
+
+.how{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.how li{background:var(--soft);border-radius:22px;padding:28px}
+.how i{font:500 13px "JetBrains Mono",monospace;color:var(--mut);font-style:normal;display:block;margin-bottom:34px}
+.how p{color:var(--mut);font-size:14px;margin-top:6px}
+
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;font-size:22px;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--mut);padding:0 0 22px;max-width:620px}
+
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:var(--w);margin:0 auto;padding:30px 20px calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.foot a{color:var(--fg);font-weight:500}
+
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0}
+.sheet{position:relative;width:100%;max-width:460px;max-height:92svh;overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:28px 28px 0 0;padding:30px 24px calc(28px + env(safe-area-inset-bottom))}
+.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:var(--soft);font-size:22px;line-height:1}
+@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:28px}}
+.sheet h3{font-size:22px;margin:4px 40px 4px 0}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--soft);font-size:12px;font-weight:600;margin:6px 0 18px}
+.badge.g{background:#000;color:#fff}
+.qr{display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin:4px 0 16px}
+.qr img,.qr svg{width:100%;max-width:260px;height:auto;display:block}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.kv span{color:var(--mut)}
+.big{font:500 24px "JetBrains Mono",monospace;letter-spacing:-.02em;word-break:break-all}
+.box{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:16px;padding:16px 18px;margin:8px 0}
+.box small{display:block;color:var(--mut);font-size:12px}
+.copy{padding:8px 14px;border-radius:999px;background:#000;color:#fff;font-size:12px;font-weight:600}
+.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.acts .btn{flex:1}
+.err{background:#fff0f0;color:#b00020;border-radius:14px;padding:12px 14px;font-size:14px;margin:10px 0}
+.note{color:var(--mut);font-size:13px;margin-top:12px}
+.hist{display:flex;gap:8px;margin:14px 0}
+.hist input{flex:1;min-width:0;padding:12px 16px;border-radius:999px;border:1px solid var(--line);outline:0}
+.hist input:focus{border-color:#000}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:#000;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.35s;z-index:200;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:640px){.nav nav{display:none}.sec{padding:64px 0}.stats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><span class="logo-mark">N</span><span>nokosfidzz</span></a>
+  <nav>
+    <a href="#nokos">Nomor OTP</a>
+    <a href="#produk">Script</a>
+    <a href="#cara">Cara kerja</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <button class="btn btn-sm btn-dark" id="btnCek">Cek pesanan</button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow" data-hero>Nomor virtual · Script bot</p>
+    <h1 data-hero>Nomor OTP instan.<br><span class="muted">Tanpa ribet.</span></h1>
+    <p class="lead" data-hero>Pilih aplikasi dan negara, bayar lewat QRIS, nomor langsung muncul di layar. Kode OTP masuk otomatis.</p>
+    <div class="hero-cta" data-hero>
+      <a class="btn btn-dark" href="#nokos">Beli nomor</a>
+      <a class="btn btn-line" href="#produk">Lihat script</a>
+    </div>
+    <ul class="stats" data-hero>
+      <li><b>QRIS</b><span>semua e-wallet &amp; bank</span></li>
+      <li><b>Otomatis</b><span>nomor aktif setelah bayar</span></li>
+      <li><b>24/7</b><span>buka kapan saja</span></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="nokos">
+    <div class="sec-head" data-reveal>
+      <p class="eyebrow">01 — Nomor OTP</p>
+      <h2>Beli nomor</h2>
+    </div>
+    <div class="panel" data-reveal>
+      <div class="steps">
+        <div class="step on" data-step="1"><i>1</i>Aplikasi</div>
+        <div class="step" data-step="2"><i>2</i>Negara</div>
+        <div class="step" data-step="3"><i>3</i>Harga</div>
+      </div>
+      <div class="search"><input id="q" type="search" placeholder="Cari…" autocomplete="off"><button class="btn btn-sm btn-line" id="back" hidden>← Kembali</button></div>
+      <div id="list" class="list" data-lenis-prevent></div>
+    </div>
+  </section>
+
+  <section class="sec" id="produk">
+    <div class="sec-head" data-reveal>
+      <p class="eyebrow">02 — Script</p>
+      <h2>Script &amp; base bot</h2>
+    </div>
+    <div class="grid" id="products"></div>
+  </section>
+
+  <section class="sec" id="cara">
+    <div class="sec-head" data-reveal>
+      <p class="eyebrow">03 — Cara kerja</p>
+      <h2>Tiga langkah</h2>
+    </div>
+    <ol class="how">
+      <li data-reveal><i>01</i><h3>Pilih</h3><p>Pilih aplikasi, negara, lalu harga yang tersedia.</p></li>
+      <li data-reveal><i>02</i><h3>Bayar</h3><p>Scan QRIS. Status pembayaran dicek otomatis.</p></li>
+      <li data-reveal><i>03</i><h3>Terima</h3><p>Nomor tampil dan OTP masuk di halaman pesanan. Script: link unduhan muncul.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="sec-head" data-reveal>
+      <p class="eyebrow">04 — FAQ</p>
+      <h2>Pertanyaan umum</h2>
+    </div>
+    <div class="faq" data-reveal>
+      <details><summary>Kalau OTP tidak masuk?</summary><p>Batalkan pesanan dari halaman pesanan selama nomor masih aktif. Hubungi admin bila ada kendala pembayaran.</p></details>
+      <details><summary>Berapa lama QRIS berlaku?</summary><p>Ikuti batas waktu di halaman pembayaran. Pesanan yang tidak dibayar kedaluwarsa otomatis.</p></details>
+      <details><summary>Kehilangan halaman pesanan?</summary><p>Klik “Cek pesanan” di atas. Pesanan di perangkat ini tersimpan, atau masukkan ID pesanan.</p></details>
+      <details><summary>Script dikirim bagaimana?</summary><p>Link unduhan muncul di halaman pesanan setelah pembayaran terkonfirmasi.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© <span id="yr"></span> Nokosfidzz</span>
+  <a id="wa" href="#" hidden target="_blank" rel="noopener">Hubungi admin</a>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" data-lenis-prevent>
+    <button class="x" data-close aria-label="Tutup">×</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+  const hasG = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function toast(m) {
+    const t = $('#toast');
+    t.textContent = m; t.classList.add('on');
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3200);
+  }
+  async function api(p, o) {
+    const r = await fetch(p, o);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Terjadi kesalahan');
+    return d;
+  }
+  const post = (p, b) => api(p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) });
+  const find = (o, keys, d = 0) => {
+    if (!o || typeof o !== 'object' || d > 5) return;
+    for (const k of keys) if (o[k] != null && o[k] !== '' && typeof o[k] !== 'object') return o[k];
+    for (const v of Object.values(o)) { const r = find(v, keys, d + 1); if (r != null) return r; }
+  };
+  const arrOf = (o, d = 0) => {
+    if (Array.isArray(o)) return o;
+    if (!o || typeof o !== 'object' || d > 3) return null;
+    for (const v of Object.values(o)) { const r = arrOf(v, d + 1); if (r) return r; }
+    return null;
+  };
+  const items = (d) => {
+    const a = arrOf(d);
+    if (a) return a.map((x) => (typeof x === 'object' ? x : { id: x, name: x }));
+    const o = (d && d.data) || d;
+    return o && typeof o === 'object'
+      ? Object.entries(o).filter(([, v]) => typeof v !== 'object').map(([k, v]) => ({ id: k, name: v })) : [];
+  };
+  const offersOf = (o, out = [], d = 0) => {
+    if (!o || typeof o !== 'object' || d > 6) return out;
+    if (Array.isArray(o)) { o.forEach((x) => offersOf(x, out, d + 1)); return out; }
+    if (o.offer_id) out.push(o);
+    Object.values(o).forEach((v) => offersOf(v, out, d + 1));
+    return out;
+  };
+  const nm = (x) => x.name || x.title || x.label || x.app_name || x.country_name || x.country || x.app || x.code || x.id;
+
+  // ---------- Smooth scroll: Lenis + GSAP ScrollTrigger ----------
+  let lenis;
+  if (hasG && typeof Lenis !== 'undefined' && !calm) {
+    gsap.registerPlugin(ScrollTrigger);
+    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  } else if (hasG) gsap.registerPlugin(ScrollTrigger);
+
+  $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const t = $(a.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault();
+    lenis ? lenis.scrollTo(t, { offset: -60, duration: 1.3 }) : t.scrollIntoView({ behavior: 'smooth' });
+  }));
+  addEventListener('scroll', () => $('#nav').classList.toggle('s', scrollY > 10), { passive: true });
+  $('#yr').textContent = new Date().getFullYear();
+
+  if (hasG && !calm) {
+    gsap.from('[data-hero]', { y: 34, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.11, delay: 0.1 });
+    $$('[data-reveal]').forEach((el) => gsap.from(el, { y: 44, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+  }
+  const pop = (els) => { if (hasG && !calm && els.length) gsap.from(els, { y: 18, opacity: 0, duration: 0.5, ease: 'power2.out', stagger: 0.03, clearProps: 'all' }); };
+
+  // ---------- Modal ----------
+  let pollT;
+  const modal = $('#modal'), body = $('#sheetBody');
+  function openSheet(html) {
+    body.innerHTML = html;
+    if (modal.hidden) {
+      modal.hidden = false;
+      lenis && lenis.stop();
+      document.documentElement.style.overflow = 'hidden';
+      if (hasG && !calm) {
+        gsap.fromTo('.modal-bg', { opacity: 0 }, { opacity: 1, duration: 0.3 });
+        gsap.fromTo('.sheet', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
+      } else $('.modal-bg').style.opacity = 1;
+    }
+  }
+  function closeSheet() {
+    clearInterval(pollT); lastSnap = '';
+    modal.hidden = true;
+    lenis && lenis.start();
+    document.documentElement.style.overflow = '';
+  }
+  modal.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) return closeSheet();
+    const c = e.target.closest('[data-copy]');
+    if (c) { navigator.clipboard && navigator.clipboard.writeText(c.dataset.copy).then(() => toast('Disalin')); }
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeSheet(); });
+
+  // ---------- Config & produk ----------
+  let cfg = { defaultServer: 'server3' };
+  api('/api/config').then((c) => {
+    cfg = c;
+    if (c.contact) { const w = $('#wa'); w.href = 'https://wa.me/' + c.contact; w.hidden = false; }
+    $('#products').innerHTML = c.products.map((p) => `
+      <article class="card">
+        <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+        <div class="price">${rp(p.price)}</div>
+        <button class="btn btn-dark" data-buy="${esc(p.id)}">Beli sekarang</button>
+      </article>`).join('');
+    if (hasG && !calm) ScrollTrigger.batch('.card', { start: 'top 92%', once: true, onEnter: (b) => gsap.from(b, { y: 40, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out', clearProps: 'all' }) });
+    if (hasG) ScrollTrigger.refresh();
+  }).catch(() => toast('Gagal memuat produk'));
+
+  $('#products').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-buy]');
+    if (!b) return;
+    b.disabled = true;
+    try { startOrder(await post('/api/checkout', { type: 'product', product_id: b.dataset.buy })); }
+    catch (er) { toast(er.message); }
+    b.disabled = false;
+  });
+
+  // ---------- Alur beli nokos ----------
+  const S = { step: 1, app: null, country: null, data: [], loading: false };
+  const list = $('#list'), q = $('#q'), back = $('#back');
+
+  function setStep(n) {
+    S.step = n;
+    $$('.step').forEach((s) => { const i = +s.dataset.step; s.classList.toggle('on', i === n); s.classList.toggle('ok', i < n); });
+    back.hidden = n === 1;
+    q.value = '';
+    q.placeholder = ['', 'Cari aplikasi…', 'Cari negara…', 'Cari penyedia…'][n];
+  }
+  function spin() { list.innerHTML = '<div class="spin"></div>'; }
+  function fail(m, retry) {
+    list.innerHTML = `<div class="empty">${esc(m)}<br><br><button class="btn btn-sm btn-line" id="retry">Coba lagi</button></div>`;
+    $('#retry').onclick = retry;
+  }
+  async function loadApps() {
+    setStep(1); spin();
+    try { S.data = items(await api('/api/nokos/apps')); render(); } catch (e) { fail(e.message, loadApps); }
+  }
+  async function loadCountries() {
+    setStep(2); spin();
+    try {
+      const a = S.app, key = a.code || a.slug || a.key || a.id;
+      S.data = items(await api('/api/nokos/countries?app=' + encodeURIComponent(key))); render();
+    } catch (e) { fail(e.message, loadCountries); }
+  }
+  async function loadPrices() {
+    setStep(3); spin();
+    try {
+      const a = S.app, c = S.country;
+      const qs = new URLSearchParams({
+        server: c.server || a.server || cfg.defaultServer,
+        app: a.id ?? a.app_id ?? a.code, country: c.id ?? c.country_id ?? c.code,
+      });
+      S.data = offersOf(await api('/api/nokos/prices?' + qs)); render();
+    } catch (e) { fail(e.message, loadPrices); }
+  }
+  function render() {
+    const f = q.value.trim().toLowerCase();
+    let rows = S.data;
+    if (S.step < 3) rows = rows.filter((x) => String(nm(x)).toLowerCase().includes(f));
+    else rows = rows.filter((x) => JSON.stringify(x).toLowerCase().includes(f));
+    if (!rows.length) { list.innerHTML = '<div class="empty">Tidak ada data.</div>'; return; }
+    list.innerHTML = rows.map((x) => {
+      const i = S.data.indexOf(x);
+      if (S.step < 3) return `<button class="row" data-i="${i}"><span>${esc(nm(x))}</span><span>→</span></button>`;
+      const stock = x.stock ?? x.available ?? x.qty ?? x.count;
+      const label = x.operator || x.provider || x.name || x.title || x.service || 'Nomor OTP';
+      return `<button class="row ${stock === 0 || stock === '0' ? 'off' : ''}" data-i="${i}"><span>${esc(label)}${stock != null ? `<small>Stok ${esc(stock)}</small>` : ''}</span><b>${rp(x.sell_price)}</b></button>`;
+    }).join('');
+    pop($$('.row', list));
+  }
+  q.addEventListener('input', render);
+  back.addEventListener('click', () => (S.step === 3 ? loadCountries() : loadApps()));
+  list.addEventListener('click', async (e) => {
+    const r = e.target.closest('.row');
+    if (!r) return;
+    const x = S.data[+r.dataset.i];
+    if (S.step === 1) { S.app = x; loadCountries(); }
+    else if (S.step === 2) { S.country = x; loadPrices(); }
+    else {
+      r.classList.add('off');
+      try {
+        startOrder(await post('/api/checkout', { type: 'nokos', offer_id: x.offer_id, title: `${nm(S.app)} · ${nm(S.country)}` }));
+      } catch (er) { toast(er.message); }
+      r.classList.remove('off');
+    }
+  });
+  loadApps();
+
+  // ---------- Pesanan ----------
+  const KEY = 'nf_orders';
+  const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+  const keep = (id) => { try { localStorage.setItem(KEY, JSON.stringify([id, ...saved().filter((x) => x !== id)].slice(0, 20))); } catch {} };
+  const LABEL = { pending: 'Menunggu pembayaran', paid: 'Dibayar, menyiapkan…', paid_error: 'Perlu bantuan admin', active: 'Aktif — menunggu OTP', delivered: 'Selesai', done: 'Selesai', expired: 'Kedaluwarsa', canceled: 'Dibatalkan', canceled_nokos: 'Dibatalkan' };
+  let lastSnap = '', curId = '';
+
+  function startOrder(o) { keep(o.id); curId = o.id; lastSnap = ''; showOrder(o); clearInterval(pollT); pollT = setInterval(tick, 3000); }
+  async function tick() {
+    try { showOrder(await api('/api/order/' + curId)); } catch {}
+  }
+  function qrHTML(v) {
+    if (!v) return '';
+    v = String(v);
+    if (/^(https?:|data:)/.test(v)) return `<img alt="QRIS" src="${esc(v)}">`;
+    if (/^[A-Za-z0-9+/=]{200,}$/.test(v) && !v.startsWith('000201')) return `<img alt="QRIS" src="data:image/png;base64,${v}">`;
+    try { const qr = qrcode(0, 'M'); qr.addData(v); qr.make(); return qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch { return ''; }
+  }
+  function showOrder(o) {
+    const snap = JSON.stringify(o);
+    if (snap === lastSnap && !modal.hidden) return;
+    lastSnap = snap;
+    const t = o.telekos || {};
+    let h = `<h3>${esc(o.title)}</h3><span class="badge ${['active', 'delivered', 'done'].includes(o.status) ? 'g' : ''}">${LABEL[o.status] || esc(o.status)}</span>`;
+    if (o.error) h += `<div class="err">${esc(o.error)}</div>`;
+    if (o.status === 'pending') {
+      h += `<div class="qr">${qrHTML(o.pay && o.pay.qr) || '<p class="note">QR tidak tersedia, gunakan tombol bayar.</p>'}</div>
+        <div class="kv"><span>Total bayar</span><b>${rp((o.pay && o.pay.total) || o.amount)}</b></div>
+        <div class="kv"><span>ID pesanan</span><b>${esc(o.id.slice(0, 8))}…</b></div>
+        ${o.pay && o.pay.url ? `<div class="acts"><a class="btn btn-dark" target="_blank" rel="noopener" href="${esc(o.pay.url)}">Buka halaman bayar</a></div>` : ''}
+        <p class="note">Halaman ini otomatis berubah setelah pembayaran terdeteksi.</p>
+        <div class="acts"><button class="btn btn-line" data-act="cancel">Batalkan</button></div>`;
+    } else if (o.type === 'nokos' && (o.status === 'active' || o.status === 'done' || o.status === 'canceled_nokos')) {
+      const num = find(t, ['number', 'phone', 'phone_number', 'msisdn']);
+      const otp = find(t, ['otp', 'otp_code', 'code', 'sms_code', 'sms', 'message', 'text']);
+      h += `<div class="box"><div><small>Nomor</small><div class="big">${esc(num || '…')}</div></div>${num ? `<button class="copy" data-copy="${esc(num)}">Salin</button>` : ''}</div>
+        <div class="box"><div><small>Kode OTP</small><div class="big">${esc(otp || 'Menunggu…')}</div></div>${otp ? `<button class="copy" data-copy="${esc(otp)}">Salin</button>` : ''}</div>`;
+      if (o.status === 'active') h += `<div class="acts"><button class="btn btn-dark" data-act="finish">Selesai</button><button class="btn btn-line" data-act="cancel">Batalkan</button></div>`;
+    } else if (o.status === 'delivered' && o.link) {
+      h += `<p class="note">Pembayaran diterima. Terima kasih!</p><div class="acts"><a class="btn btn-dark" target="_blank" rel="noopener" href="${esc(o.link)}">Unduh file</a></div>`;
+    } else if (o.status === 'paid' || o.status === 'paid_error') {
+      h += `<p class="note">Simpan ID pesanan ini: <b>${esc(o.id)}</b></p>`;
+    }
+    if (['expired', 'canceled', 'canceled_nokos', 'done', 'delivered'].includes(o.status)) clearInterval(pollT);
+    openSheet(h);
+  }
+  body.addEventListener('click', async (e) => {
+    const a = e.target.closest('[data-act]');
+    if (a) {
+      a.disabled = true;
+      try { lastSnap = ''; showOrder(await post(`/api/order/${curId}/${a.dataset.act}`)); }
+      catch (er) { toast(er.message); a.disabled = false; }
+      return;
+    }
+    const r = e.target.closest('[data-open]');
+    if (r) { curId = r.dataset.open; lastSnap = ''; tick(); clearInterval(pollT); pollT = setInterval(tick, 3000); }
+    if (e.target.closest('#goId')) {
+      const v = $('#idIn').value.trim().toLowerCase();
+      if (/^[a-f0-9]{20}$/.test(v)) { keep(v); curId = v; lastSnap = ''; tick(); clearInterval(pollT); pollT = setInterval(tick, 3000); }
+      else toast('ID pesanan tidak valid');
+    }
+  });
+  $('#btnCek').addEventListener('click', async () => {
+    const ids = saved();
+    openSheet(`<h3>Pesanan saya</h3><div class="hist"><input id="idIn" placeholder="Masukkan ID pesanan"><button class="btn btn-sm btn-dark" id="goId">Cek</button></div><div id="hl"><div class="spin"></div></div>`);
+    const res = await Promise.all(ids.map((id) => api('/api/order/' + id).catch(() => null)));
+    const ok = res.filter(Boolean);
+    $('#hl').innerHTML = ok.length
+      ? ok.map((o) => `<button class="row" style="width:100%;margin-bottom:8px" data-open="${esc(o.id)}"><span>${esc(o.title)}<small>${LABEL[o.status] || esc(o.status)}</small></span><b>${rp(o.amount)}</b></button>`).join('')
+      : '<p class="note">Belum ada pesanan di perangkat ini.</p>';
+  });
+})();
+</script>
+</body>
+</html>
